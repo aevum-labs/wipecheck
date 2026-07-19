@@ -1,0 +1,17 @@
+subjects:
+  - charlie
+  - alice
+
+surfaces:
+  - type: chroma
+    path: examples/demo_data/chroma_db
+    collections:
+      - demo_memories
+  - type: files
+    root: examples/demo_data/files
+    glob: "**/*.txt"
+  - type: jsonl
+    paths:
+      - examples/demo_data/logs.jsonl
+
+output_dir: examples/demo_data/wipecheck-output

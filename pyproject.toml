@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wipecheck"
+version = "0.1.0"
+description = "Deletion-verification CLI: scans storage surfaces for residual subject tokens after a claimed deletion."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "aevum-labs" }]
+dependencies = [
+    "pyyaml",
+]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.urls]
+Homepage = "https://github.com/aevum-labs/wipecheck"
+
+[project.optional-dependencies]
+chroma = ["chromadb"]
+qdrant = ["qdrant-client"]
+dev = ["pytest", "ruff", "chromadb"]
+
+[project.scripts]
+wipecheck = "wipecheck.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wipecheck"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
